@@ -1,4 +1,5 @@
 from langchain.agents import create_agent
+from langchain.agents.middleware import ModelFallbackMiddleware
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
@@ -15,21 +16,33 @@ def message_text(message) -> str:
     return "\n".join(b if isinstance(b, str) else b.get("text", "") for b in content).strip()
 
 #model setup 
-llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash", temperature=0, timeout=60, max_retries=2)
+# Tried in order: if one model is overloaded, times out or is out of quota, the next one answers.
+MODEL_NAMES = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"]
+models = [
+    ChatGoogleGenerativeAI(model=name, temperature=0, timeout=40, max_retries=1)
+    for name in MODEL_NAMES
+]
+llm = models[0].with_fallbacks(models[1:])
+
+
+def model_fallback():
+    return ModelFallbackMiddleware(*models[1:])
 
 
 #1st agent 
 def build_search_agent():
     return create_agent(
-        model = llm,
-        tools= [web_search]
+        model = models[0],
+        middleware = [model_fallback()],
+        tools = [web_search]
     )
 
 #2nd agent 
 
 def build_reader_agent():
     return create_agent(
-        model = llm,
+        model = models[0],
+        middleware = [model_fallback()],
         tools = [scrape_url]
     )
 
