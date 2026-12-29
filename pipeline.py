@@ -1,4 +1,4 @@
-from agents import build_reader_agent , build_search_agent , writer_chain , critic_chain
+from agents import build_reader_agent , build_search_agent , writer_chain , critic_chain , message_text
 
 def run_research_pipeline(topic : str) -> dict:
 
@@ -13,7 +13,7 @@ def run_research_pipeline(topic : str) -> dict:
     search_result = search_agent.invoke({
         "messages" : [("user", f"Find recent, reliable and detailed information about: {topic}")]
     })
-    state["search_results"] = search_result['messages'][-1].content
+    state["search_results"] = message_text(search_result['messages'][-1])
 
     print("\n search result ",state['search_results'])
 
@@ -31,7 +31,7 @@ def run_research_pipeline(topic : str) -> dict:
         )]
     })
 
-    state['scraped_content'] = reader_result['messages'][-1].content
+    state['scraped_content'] = message_text(reader_result['messages'][-1])
 
     print("\nscraped content: \n", state['scraped_content'])
 

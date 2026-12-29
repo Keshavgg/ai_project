@@ -7,6 +7,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+def message_text(message) -> str:
+    """Gemini can return content as a list of blocks; always hand back plain text."""
+    content = message.content
+    if isinstance(content, str):
+        return content
+    return "\n".join(b if isinstance(b, str) else b.get("text", "") for b in content).strip()
+
 #model setup 
 llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash", temperature=0)
 

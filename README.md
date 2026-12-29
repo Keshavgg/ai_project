@@ -3,7 +3,8 @@
 A multi-agent AI research system that automates the gathering, scraping, writing, and critiquing of research topics.
 
 ## Author
-Developed and maintained by **Keshav**.
+Maintained by **Keshav Jindal** (Gemini migration, deployment, docs).
+Original pipeline and UI by **Akarsh Vyas** (first commit).
 
 ## How It Works: The Research Pipeline
 
@@ -25,7 +26,7 @@ The **Critic Chain** acts as the final gatekeeper. It evaluates the generated re
 
 ## Setup
 1. `pip install -r requirements.txt`
-2. Create a `.env` file and add your `OPENAI_API_KEY` and `TAVILY_API_KEY`.
+2. Create a `.env` file and add your `GOOGLE_API_KEY` (Gemini) and `TAVILY_API_KEY`.
 3. Run the web application:
    ```bash
    streamlit run app.py
