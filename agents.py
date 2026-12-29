@@ -15,7 +15,7 @@ def message_text(message) -> str:
     return "\n".join(b if isinstance(b, str) else b.get("text", "") for b in content).strip()
 
 #model setup 
-llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash", temperature=0)
+llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash", temperature=0, timeout=60, max_retries=2)
 
 
 #1st agent 
